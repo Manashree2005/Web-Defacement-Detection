@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WEB GUARD AI | Integrity Monitor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='upgrade.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='monitoring.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='monitoring.js') }}">
+    </script>
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='scheduler.css') }}">
+
+<script defer
+        src="{{ url_for('static', filename='scheduler.js') }}">
+</script>
+
+<script defer
+        src="{{ url_for('static', filename='integrity_reports.js') }}">
+</script>
+
+</head>
+
+<body>
+
+<div class="monitor-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="monitor-sidebar">
+
+        <h2>⬡ WEB GUARD AI</h2>
+
+        <p class="monitor-muted">
+            INTEGRITY MONITORING
+        </p>
+
+        <a href="/">◈ Main Dashboard</a>
+
+        <button data-page="overview" class="active">
+            ▥ Monitoring Overview
+        </button>
+
+        <button data-page="baselines">
+            ⛁ Trusted Baselines
+        </button>
+
+        <button data-page="live">
+            ◎ Live Monitoring
+        </button>
+
+        <button data-page="history">
+            ◷ Monitoring History
+        </button>
+
+        <button data-page="alerts">
+            ⚠ Security Alerts
+        </button>
+
+        <!-- NEW: Security Analytics -->
+        <a href="/security-analytics">
+            ▥ Security Analytics
+        </a>
+
+        <a href="/baseline-management">
+            ⬡ Baseline Manager
+        </a>
+
+        <div class="monitor-engine">
+
+            <span class="pulse-dot"></span>
+
+            Integrity Engine Online
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN WORKSPACE -->
+
+    <main class="monitor-main">
+
+        <header class="monitor-header">
+
+            <div>
+
+                <p class="monitor-eyebrow">
+                    ADVANCED SECURITY ENGINE
+                </p>
+
+                <h1 id="pageTitle">
+                    Monitoring Overview
+                </h1>
+
+                <p class="monitor-muted">
+                    Website integrity and change detection
+                </p>
+
+            </div>
+
+            <button id="refreshMonitor">
+                ↻ Refresh
+            </button>
+
+        </header>
+
+
+        <p id="monitorMessage"
+           role="status"
+           aria-live="polite">
+        </p>
+
+
+        <!-- OVERVIEW -->
+
+        <section id="overview" class="monitor-page">
+
+            <div class="monitor-stats">
+
+                <article class="monitor-card cyan-card">
+
+                    <span>⛁</span>
+
+                    <h2 id="registeredCount">0</h2>
+
+                    <p>Registered Websites</p>
+
+                </article>
+
+                <article class="monitor-card purple-card">
+
+                    <span>◎</span>
+
+                    <h2 id="checkCount">0</h2>
+
+                    <p>Total Integrity Checks</p>
+
+                </article>
+
+                <article class="monitor-card green-card">
+
+                    <span>✓</span>
+
+                    <h2 id="safeCount">0</h2>
+
+                    <p>Low-risk Checks</p>
+
+                </article>
+
+                <article class="monitor-card red-card">
+
+                    <span>⚠</span>
+
+                    <h2 id="alertCount">0</h2>
+
+                    <p>High-risk Alerts</p>
+
+                </article>
+
+            </div>
+
+            <div class="monitor-panel">
+
+                <h2>Recent Content Similarity</h2>
+
+                <div id="similarityChart"></div>
+
+            </div>
+
+            <div class="monitor-panel">
+
+                <h2>Security Operations</h2>
+
+                <div class="monitor-actions">
+
+                    <button data-page="baselines">
+                        ⛁ Register Website
+                    </button>
+
+                    <button data-page="live">
+                        ◎ Check Integrity
+                    </button>
+
+                    <button data-page="alerts">
+                        ⚠ Review Alerts
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRUSTED BASELINES -->
+
+        <section id="baselines"
+                 class="monitor-page" hidden>
+
+            <div class="monitor-panel">
+
+                <h2>Register Trusted Website</h2>
+
+                <label for="baselineUrl">
+                    Website URL
+                </label>
+
+                <input id="baselineUrl"
+                       placeholder="https://your-website.com">
+
+                <label class="monitor-check">
+
+                    <input type="checkbox"
+                           id="authorized">
+
+                    I own this website or have permission
+                    to monitor it.
+
+                </label>
+
+                <button id="previewButton">
+                    Fetch Website Content
+                </button>
+
+                <div id="previewArea" hidden>
+
+                    <h3>Review Website Snapshot</h3>
+
+                    <p id="previewTitle"></p>
+
+                    <p id="previewUrl"></p>
+
+                    <pre id="previewContent"></pre>
+
+                    <label class="monitor-check">
+
+                        <input type="checkbox"
+                               id="approved">
+
+                        I have verified this content
+                        as an approved trusted baseline.
+
+                    </label>
+
+                    <button id="registerButton">
+                        Save Trusted Baseline
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="monitor-panel">
+
+                <h2>Registered Websites</h2>
+
+                <div id="baselineList"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LIVE MONITORING -->
+
+        <section id="live"
+                 class="monitor-page" hidden>
+
+            <div class="monitor-panel">
+
+                <h2>Live Website Integrity Check</h2>
+
+                <label for="websiteSelect">
+                    Select Registered Website
+                </label>
+
+                <select id="websiteSelect"></select>
+
+                <button id="checkButton">
+                    ◎ Start Integrity Check
+                </button>
+
+            </div>
+
+            <div id="integrityResult"
+                 class="monitor-panel" hidden>
+
+                <div class="similarity-ring"
+                     id="similarityRing">
+
+                    <div>
+
+                        <h2 id="similarityValue">--</h2>
+
+                        <small>SIMILARITY</small>
+
+                    </div>
+
+                </div>
+
+                <h2 id="detectionStatus"></h2>
+
+                <p id="detectionRisk"></p>
+
+                <p id="detectionMessage"></p>
+
+                <div id="integrityIndicators"></div>
+
+                <div class="difference-grid">
+
+                    <div class="removed-panel">
+
+                        <h3>− Removed Content</h3>
+
+                        <pre id="removedContent"></pre>
+
+                    </div>
+
+                    <div class="added-panel">
+
+                        <h3>+ Added Content</h3>
+
+                        <pre id="addedContent"></pre>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MONITORING HISTORY -->
+
+        <section id="history"
+                 class="monitor-page" hidden>
+
+            <div class="monitor-panel">
+
+                <h2>Website Monitoring History</h2>
+
+                <div id="historyList"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECURITY ALERTS -->
+
+        <section id="alerts"
+                 class="monitor-page" hidden>
+
+            <div class="monitor-panel">
+
+                <h2>⚠ Security Alert Center</h2>
+
+                <p class="monitor-muted">
+                    Suspicious modifications require
+                    manual verification.
+                </p>
+
+                <div id="alertList"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,233 @@
+
+/* ==========================================
+   AUTOMATIC MONITORING ENGINE
+========================================== */
+
+.scheduler-panel {
+    position: relative;
+    overflow: hidden;
+    border-top: 2px solid var(--monitor-accent);
+}
+
+.scheduler-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.scheduler-status {
+    padding: 9px 15px;
+    border: 1px solid #64748b55;
+    border-radius: 30px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.scheduler-status.running {
+    color: #4ade80;
+    background: #22c55e12;
+    border-color: #22c55e55;
+    animation: scheduler-pulse 2s infinite;
+}
+
+.scheduler-status.stopping {
+    color: #fbbf24;
+    border-color: #fbbf2455;
+}
+
+.scheduler-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.scheduler-config,
+.scheduler-countdown {
+    background: var(--monitor-bg);
+    border: 1px solid var(--monitor-border);
+    padding: 22px;
+    border-radius: 14px;
+}
+
+.scheduler-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#schedulerStart {
+    color: #4ade80;
+    border-color: #4ade80;
+}
+
+#schedulerStop {
+    color: #fb7185;
+    border-color: #fb7185;
+}
+
+#schedulerStart:hover:not(:disabled) {
+    background: #4ade80;
+    color: #07101c;
+}
+
+#schedulerStop:hover:not(:disabled) {
+    background: #fb7185;
+    color: #07101c;
+}
+
+.scheduler-countdown {
+    text-align: center;
+    display: grid;
+    align-content: center;
+}
+
+#schedulerTimer {
+    font-family: Consolas, monospace;
+    font-size: clamp(32px, 5vw, 58px);
+    color: var(--monitor-accent);
+    margin: 15px 0;
+    text-shadow: 0 0 20px #60a5fa33;
+}
+
+.scheduler-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.scheduler-metric {
+    padding: 20px;
+    background: var(--monitor-bg);
+    border: 1px solid var(--monitor-border);
+    border-radius: 12px;
+    transition: transform .2s;
+}
+
+.scheduler-metric:hover {
+    transform: translateY(-4px);
+}
+
+.scheduler-metric h2 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.scheduler-cyan {
+    color: #22d3ee;
+}
+
+.scheduler-purple {
+    color: #a78bfa;
+}
+
+.scheduler-red {
+    color: #fb7185;
+}
+
+.scheduler-yellow {
+    color: #fbbf24;
+}
+
+.scheduler-terminal {
+    margin-top: 24px;
+    background: #030810;
+    border: 1px solid #25354c;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.scheduler-terminal-header {
+    padding: 15px 18px;
+    background: #101b2c;
+    color: var(--monitor-accent);
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+#schedulerLogs {
+    height: 280px;
+    overflow-y: auto;
+    padding: 18px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.scheduler-log-info {
+    color: #60a5fa;
+}
+
+.scheduler-log-success {
+    color: #4ade80;
+}
+
+.scheduler-log-warning {
+    color: #fbbf24;
+}
+
+.scheduler-log-alert,
+.scheduler-log-error {
+    color: #fb7185;
+}
+
+.scheduler-notification {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: min(360px, calc(100vw - 50px));
+    padding: 22px;
+    background: #21131e;
+    border: 1px solid #fb7185;
+    border-radius: 14px;
+    color: #fda4af;
+    z-index: 9999;
+    box-shadow: 0 0 35px #ef444425;
+    overflow-wrap: anywhere;
+}
+
+.scheduler-notification button {
+    margin-top: 15px;
+}
+
+#schedulerMessage {
+    min-height: 22px;
+    margin-top: 15px;
+    color: var(--monitor-accent);
+}
+
+@keyframes scheduler-pulse {
+    50% {
+        box-shadow: 0 0 15px #22c55e33;
+    }
+}
+
+@media (max-width: 1000px) {
+
+    .scheduler-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .scheduler-controls {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scheduler-status,
+    .scheduler-metric {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

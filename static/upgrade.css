@@ -1,0 +1,42 @@
+html[data-theme=purple]{--background:#10091c;--panel:#211334;--border:#42265e;--cyan:#c084fc}
+html[data-theme=green]{--background:#030d07;--panel:#0b2114;--border:#174c30;--cyan:#4ade80}
+html[data-theme=red]{--background:#14080c;--panel:#2b111b;--border:#572332;--cyan:#fb7185}
+html[data-theme=blue]{--background:#071326;--panel:#102746;--border:#234873;--cyan:#60a5fa}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.main-content{position:relative;z-index:1}
+.sidebar{background:var(--background)}
+.panel,.stat-card{background:color-mix(in srgb,var(--panel) 90%,transparent);border-color:var(--border);transition:box-shadow .25s}
+.panel:hover,.stat-card:hover{box-shadow:0 0 24px color-mix(in srgb,var(--cyan) 15%,transparent)}
+.primary-button{background:linear-gradient(120deg,var(--cyan),#2563eb);color:#07101e}
+.dashboard-grid{grid-template-columns:minmax(0,1fr)}
+.terminal{background:#050b10;color:#86efac;padding:18px;border:1px solid var(--border);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto;margin:18px 0}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+textarea{display:block;width:100%;min-height:230px;background:var(--background);color:var(--text);border:1px solid var(--border);padding:12px;border-radius:8px;font:inherit}
+#themeChoices{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+#themeChoices button[aria-pressed=true]{outline:2px solid var(--cyan)}
+.legend-row{cursor:pointer}.legend-row:hover{background:var(--border)}
+@media(max-width:650px){.comparison{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* WEB GUARD AI — interactive workspace */
+[hidden] { display: none !important; }
+.quick-access-panel { padding: 30px; margin-bottom: 28px; }
+.quick-access-panel h2 { margin: 10px 0; font-size: 26px; }
+.quick-description { color: #94a3b8; margin: 8px 0 24px; line-height: 1.5; }
+.quick-access-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.access-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px; min-height: 190px; background: var(--panel,#111d2e); border: 1px solid color-mix(in srgb,var(--card-color) 30%,transparent); border-radius: 16px; color: #e2e8f0; text-decoration: none; overflow: hidden; transition: transform .25s,box-shadow .25s,border-color .25s; }
+.access-card:hover { transform: translateY(-5px); border-color: var(--card-color); box-shadow: 0 0 28px color-mix(in srgb,var(--card-color) 22%,transparent); text-decoration: none; }
+.access-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at top right,color-mix(in srgb,var(--card-color) 18%,transparent),transparent 70%); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.access-card:hover::before { opacity: 1; }
+.access-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; font-size: 30px; color: var(--card-color); background: color-mix(in srgb,var(--card-color) 12%,transparent); transition: transform .25s; }
+.access-card:hover .access-icon { transform: scale(1.12); text-shadow: 0 0 15px var(--card-color); }
+.access-card h3 { color: var(--card-color); font-size: 18px; margin: 0; }
+.access-card p { color: #94a3b8; font-size: 14px; margin: 0; line-height: 1.5; }
+.access-link { color: var(--card-color); font-size: 13px; font-weight: 600; margin-top: auto; }
+.access-card:focus-visible, #themeChoices button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+#themeChoices { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 16px; }
+#themeChoices button { display: grid; gap: 12px; padding: 16px; text-align: left; border-radius: 12px; }
+.theme-swatch { display: grid; place-items: center; height: 85px; border-radius: 8px; background: var(--swatch-bg); color: var(--swatch-color); font-size: 34px; text-shadow: 0 0 18px currentColor; }
+@media(max-width:1100px) { .quick-access-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) { .quick-access-grid { grid-template-columns: 1fr; } .quick-access-panel { padding: 18px; } }
+@media(prefers-reduced-motion:reduce) { .access-card:hover,.access-card:hover .access-icon { transform: none; } }

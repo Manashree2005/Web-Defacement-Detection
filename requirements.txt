@@ -1,0 +1,10 @@
+flask
+requests
+beautifulsoup4
+torch
+transformers
+accelerate
+safetensors
+scikit-learn
+reportlab
+python-dotenv

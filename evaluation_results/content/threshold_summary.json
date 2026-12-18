@@ -1,0 +1,7 @@
+{
+    "best_observed_threshold": 95,
+    "f1_score": 0.6153846153846154,
+    "accuracy": 0.5,
+    "method": "Exploratory similarity-only threshold sweep",
+    "warning": "Selected using synthetic test cases. Not independently validated."
+}

@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WEB GUARD AI | Security Analytics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='analytics.css') }}">
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js">
+    </script>
+
+    <script defer
+        src="{{ url_for('static', filename='analytics.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">⬡</div>
+
+            <div>
+                <h2>WEB GUARD AI</h2>
+                <small>CYBERSECURITY PLATFORM</small>
+            </div>
+
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav>
+
+            <a href="/">◈ Command Center</a>
+
+            <a href="/#scanner">◎ URL Scanner</a>
+
+            <a href="/monitoring">◷ Website Monitoring</a>
+
+            <a href="/security-analytics" class="active">
+                ▥ Security Analytics
+            </a>
+
+            <a href="/#simulation">⚗ Simulation Lab</a>
+
+            <a href="/#results">▤ Security Reports</a>
+
+            <a href="/baseline-management">⬡ Baseline Manager</a>
+
+        </nav>
+
+        <div class="engine">
+
+            <span class="status-dot"></span>
+
+            Analytics Engine
+
+            <small>Historical integrity analysis</small>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="eyebrow">
+                    INTELLIGENT SECURITY OPERATIONS
+                </p>
+
+                <h1>Security Analytics</h1>
+
+                <p class="muted">
+                    Historical website integrity and threat analysis
+                </p>
+
+            </div>
+
+            <span id="connectionStatus"
+                  class="connection-status"
+                  role="status">
+
+                Connecting...
+
+            </span>
+
+        </header>
+
+
+        <!-- FILTERS -->
+
+        <section class="panel filters">
+
+            <div>
+
+                <label for="websiteFilter">Website</label>
+
+                <select id="websiteFilter">
+
+                    <option value="">All Websites</option>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label for="dateFilter">Time Period</label>
+
+                <select id="dateFilter">
+
+                    <option value="all">All Time</option>
+
+                    <option value="1">Last 24 Hours</option>
+
+                    <option value="7">Last 7 Days</option>
+
+                    <option value="30">Last 30 Days</option>
+
+                    <option value="90">Last 90 Days</option>
+
+                </select>
+
+            </div>
+
+            <button id="refreshAnalytics">
+                ↻ Refresh Analytics
+            </button>
+
+            <button id="exportAnalytics">
+                ↓ Export CSV
+            </button>
+
+        </section>
+
+
+        <p id="analyticsMessage"
+           class="muted"
+           role="status">
+        </p>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card cyan">
+
+                <span>◎</span>
+
+                <h2 id="totalChecks">0</h2>
+
+                <p>Recorded Checks</p>
+
+            </div>
+
+            <div class="stat-card green">
+
+                <span>✓</span>
+
+                <h2 id="lowRisk">0</h2>
+
+                <p>Low-risk Checks</p>
+
+            </div>
+
+            <div class="stat-card red">
+
+                <span>⚠</span>
+
+                <h2 id="highRisk">0</h2>
+
+                <p>High-risk Checks</p>
+
+            </div>
+
+            <div class="stat-card purple">
+
+                <span>⬡</span>
+
+                <h2 id="averageSimilarity">—</h2>
+
+                <p>Average Similarity</p>
+
+            </div>
+
+            <div class="stat-card yellow">
+
+                <span>!</span>
+
+                <h2 id="unknownChecks">0</h2>
+
+                <p>Unknown-risk Checks</p>
+
+            </div>
+
+            <div class="stat-card blue">
+
+                <span>◈</span>
+
+                <h2 id="websiteCount">0</h2>
+
+                <p>Websites in History</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- GRAPHS -->
+
+        <section class="chart-grid">
+
+            <div class="panel wide">
+
+                <h2>Content Similarity Trend</h2>
+
+                <p class="muted">
+                    Daily average similarity to trusted baselines
+                </p>
+
+                <div class="chart-container">
+
+                    <canvas id="similarityChart"></canvas>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Risk Distribution</h2>
+
+                <p class="muted">
+                    Recorded integrity risk levels
+                </p>
+
+                <div class="chart-container">
+
+                    <canvas id="riskChart"></canvas>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Daily Security Activity</h2>
+
+                <p class="muted">
+                    Monitoring checks and high-risk results
+                </p>
+
+                <div class="chart-container">
+
+                    <canvas id="activityChart"></canvas>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Website Threat Comparison</h2>
+
+                <p class="muted">
+                    High-risk checks per website
+                </p>
+
+                <div class="chart-container">
+
+                    <canvas id="websiteChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEBSITE SUMMARY -->
+
+        <section class="panel">
+
+            <h2>Website Integrity Summary</h2>
+
+            <p class="muted">
+                Comparison of recorded monitoring results
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Website</th>
+
+                            <th>Checks</th>
+
+                            <th>Average Similarity</th>
+
+                            <th>High Risk</th>
+
+                            <th>Latest Risk</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="websiteTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECURITY TIMELINE -->
+
+        <section class="panel">
+
+            <h2>Security Activity Timeline</h2>
+
+            <p class="muted">
+                Latest recorded monitoring events
+            </p>
+
+            <div id="securityTimeline"></div>
+
+        </section>
+
+
+        <footer>
+
+            WEB GUARD AI |
+            Intelligent Web Defacement Detection System
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

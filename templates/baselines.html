@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WEB GUARD AI | Baseline Manager</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='analytics.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='baselines.css') }}">
+
+    <script defer
+          src="{{ url_for('static', filename='baselines.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">⬡</div>
+
+            <div>
+                <h2>WEB GUARD AI</h2>
+                <small>CYBERSECURITY PLATFORM</small>
+            </div>
+
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav>
+
+            <a href="/">◈ Command Center</a>
+
+            <a href="/#scanner">◎ URL Scanner</a>
+
+            <a href="/monitoring">◷ Website Monitoring</a>
+
+            <a href="/security-analytics">▥ Security Analytics</a>
+
+            <a href="/baseline-management" class="active">
+                ⬡ Baseline Manager
+            </a>
+
+            <a href="/#simulation">⚗ Simulation Lab</a>
+
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="eyebrow">
+                    TRUSTED CONTENT MANAGEMENT
+                </p>
+
+                <h1>Baseline Manager</h1>
+
+                <p class="muted">
+                    Manage trusted website snapshots and version history
+                </p>
+
+            </div>
+
+            <button id="refreshBaselines">
+                ↻ Refresh
+            </button>
+
+        </header>
+
+        <div class="baseline-warning">
+
+            ⚠ Stop automatic monitoring before updating,
+            deleting or restoring a baseline.
+
+        </div>
+
+        <p id="baselineMessage" role="status"></p>
+
+        <!-- STATISTICS -->
+
+        <section class="baseline-stats">
+
+            <div class="stat-card cyan">
+                <span>◎</span>
+                <h2 id="activeCount">0</h2>
+                <p>Active Baselines</p>
+            </div>
+
+            <div class="stat-card purple">
+                <span>▤</span>
+                <h2 id="versionCount">0</h2>
+                <p>Archived Versions</p>
+            </div>
+
+            <div class="stat-card blue">
+                <span>◈</span>
+                <h2 id="archivedCount">0</h2>
+                <p>Archived Websites</p>
+            </div>
+
+            <div class="stat-card red">
+                <span>⊘</span>
+                <h2 id="deletedCount">0</h2>
+                <p>Deleted Websites</p>
+            </div>
+
+        </section>
+
+        <!-- ACTIVE BASELINES -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+
+                <h2>Registered Websites</h2>
+
+                <a class="action-link" href="/monitoring">
+                    + Register Website
+                </a>
+
+            </div>
+
+            <input id="baselineSearch"
+                   class="baseline-input"
+                   placeholder="Search registered websites...">
+
+            <div id="baselineCards"></div>
+
+        </section>
+
+        <!-- VERSION HISTORY -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+
+                <h2>Baseline Version History</h2>
+
+                <button id="showAllVersions">
+                    Show All Versions
+                </button>
+
+            </div>
+
+            <p class="muted" id="versionFilter">
+                Showing all archived versions
+            </p>
+
+            <div id="versionList"></div>
+
+        </section>
+
+        <footer>
+            WEB GUARD AI | Trusted Baseline Management
+        </footer>
+
+    </main>
+
+    <!-- REVIEW DIALOG -->
+
+    <dialog id="reviewDialog">
+
+        <div class="section-heading">
+
+            <h2 id="dialogTitle">Review Baseline</h2>
+
+            <button id="closeDialog">✕</button>
+
+        </div>
+
+        <p id="dialogWebsite" class="muted"></p>
+
+        <div id="comparisonSummary"></div>
+
+        <div class="comparison-grid">
+
+            <div>
+
+                <h3 id="leftHeading">
+                    Trusted Content
+                </h3>
+
+                <pre id="originalContent"></pre>
+
+            </div>
+
+            <div id="rightPanel">
+
+                <h3 id="rightHeading">
+                    Updated Content
+                </h3>
+
+                <pre id="updatedContent"></pre>
+
+            </div>
+
+        </div>
+
+        <div id="approvalArea" hidden>
+
+            <label class="approval-label">
+
+                <input type="checkbox" id="approveChange">
+
+                <span id="approvalText">
+                    I have reviewed and approve this change.
+                </span>
+
+            </label>
+
+            <button id="confirmChange">
+                Confirm
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WEB GUARD AI | Model Performance</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='performance.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='performance.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                🛡 WEB GUARD AI
+                <small>SECURITY INTELLIGENCE</small>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+
+            <a href="/">◈ Dashboard</a>
+
+            <a href="/#scanner">◎ URL Scanner</a>
+
+            <a href="/monitoring">◉ Website Monitoring</a>
+
+            <a href="/baseline-management">▣ Trusted Baselines</a>
+
+            <a href="/security-analytics">▥ Security Analytics</a>
+
+            <a href="/model-performance" class="active">
+                ◈ Model Performance
+            </a>
+
+            <a href="/#simulation">⚗ Simulation Lab</a>
+
+            <a href="/#history">◷ Scan History</a>
+
+            <a href="/#settings">⚙ Settings</a>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Evaluation Workspace
+            </div>
+
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+
+                <div>
+                    <div class="eyebrow">
+                        INTELLIGENCE / EVALUATION
+                    </div>
+
+                    <h1>Model Performance</h1>
+
+                    <p>
+                        Evaluation metrics, detection accuracy
+                        and performance intelligence.
+                    </p>
+                </div>
+
+                <button id="refreshButton">
+                    ↻ Refresh Results
+                </button>
+
+            </header>
+
+            <div class="tabs">
+
+                <button data-model="urlbert">
+                    URLBERT Classifier
+                </button>
+
+                <button data-model="content" class="selected">
+                    Content Integrity
+                </button>
+
+            </div>
+
+            <div id="message" class="message" role="status">
+                Loading evaluation results...
+            </div>
+
+            <section id="results" hidden>
+
+                <div class="metrics-grid">
+
+                    <article class="metric cyan">
+                        <span>◎ Accuracy</span>
+                        <h2 id="accuracy">--%</h2>
+                        <small>Overall correct predictions</small>
+                    </article>
+
+                    <article class="metric purple">
+                        <span>◈ Precision</span>
+                        <h2 id="precision">--%</h2>
+                        <small>Positive prediction reliability</small>
+                    </article>
+
+                    <article class="metric green">
+                        <span>◉ Recall</span>
+                        <h2 id="recall">--%</h2>
+                        <small>Positive detection coverage</small>
+                    </article>
+
+                    <article class="metric orange">
+                        <span>ϟ F1-score</span>
+                        <h2 id="f1">--%</h2>
+                        <small>Precision-recall balance</small>
+                    </article>
+
+                </div>
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <h2>Evaluation Summary</h2>
+
+                        <a id="downloadMetrics" class="download">
+                            ↓ Download Metrics
+                        </a>
+                    </div>
+
+                    <div id="summary" class="summary-grid"></div>
+
+                </section>
+
+                <section id="classPanel" class="panel" hidden>
+
+                    <h2>Class-wise Performance</h2>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Precision</th>
+                                    <th>Recall</th>
+                                    <th>F1-score</th>
+                                    <th>Support</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="classTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <section id="thresholdPanel"
+                         class="panel"
+                         hidden>
+
+                    <h2>Threshold Analysis</h2>
+
+                    <div id="thresholdDetails"></div>
+
+                </section>
+
+                <section class="panel">
+
+                    <h2>Performance Visualizations</h2>
+
+                    <p class="muted">
+                        Select any graph to expand it.
+                    </p>
+
+                    <div id="graphGrid" class="graph-grid"></div>
+
+                </section>
+
+                <section class="panel limitations">
+
+                    <h2>Evaluation Limitations</h2>
+
+                    <p id="limitations"></p>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <dialog id="imageDialog">
+
+        <button id="closeImage">
+            ✕ Close
+        </button>
+
+        <img id="expandedImage"
+             alt="Expanded performance graph">
+
+    </dialog>
+
+</body>
+
+</html>

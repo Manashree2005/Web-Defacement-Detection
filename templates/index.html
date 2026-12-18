@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WEB GUARD AI | Security Dashboard</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='upgrade.css') }}">
+
+    <!-- JavaScript -->
+    <script defer
+            src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+    <script defer
+            src="{{ url_for('static', filename='upgrade.js') }}">
+    </script>
+</head>
+
+<body>
+
+    <!-- Background Effects -->
+    <div class="background-grid"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">⬡</div>
+
+            <div>
+                <h2>WEB GUARD</h2>
+                <span>AI SECURITY SYSTEM</span>
+            </div>
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">
+                ◈ &nbsp; Dashboard
+            </a>
+
+            <a href="#scanner" class="nav-link">
+                ◎ &nbsp; URL Scanner
+            </a>
+
+            <a href="#analytics" class="nav-link">
+                ▥ &nbsp; Analytics
+            </a>
+
+            <a href="#history" class="nav-link">
+                ◷ &nbsp; Scan History
+            </a>
+
+            <a href="#results" class="nav-link">
+                ▤ &nbsp; Reports
+            </a>
+
+            <a href="#about" class="nav-link">
+                ⓘ &nbsp; About System
+            </a>
+        <a href="#simulation" class="nav-link">⚗ Simulation Lab</a>
+<a href="#settings" class="nav-link">⚙ Settings</a>
+
+<a href="/monitoring" class="nav-link">
+    ◎ &nbsp; Website Monitoring
+</a>
+
+<!-- NEW: Security Analytics -->
+<a href="/security-analytics" class="nav-link">
+    ▥ Security Analytics
+</a>
+
+<a href="/baseline-management" class="nav-link">
+    ⬡ Baseline Manager
+</a>
+
+<a href="/model-performance" class="nav-link">
+    ◈ &nbsp; Model Performance
+</a>
+
+</nav>
+
+        <div class="engine-status">
+            <p>AI ENGINE</p>
+            <span class="green-dot"></span>
+            URLBERT
+            <small>SQLite Database</small>
+            <small>Flask Backend</small>
+        </div>
+
+        <div class="sidebar-footer">
+            WEB GUARD AI v2.0
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">CYBERSECURITY PLATFORM</p>
+                <h1>Security Command Center</h1>
+                <p class="muted">
+                    AI-powered website security analysis
+                </p>
+            </div>
+
+            <div class="system-status" id="systemStatus">
+                Checking connection...
+            </div>
+
+        </header>
+
+        <!-- Dashboard Statistics -->
+        <section id="dashboard" class="stats-grid">
+
+            <div class="stat-card cyan">
+                <span class="stat-icon">◎</span>
+                <h2 id="totalScans">0</h2>
+                <p>Total Scans</p>
+                <small>Website analyses</small>
+            </div>
+
+            <div class="stat-card green">
+                <span class="stat-icon">✓</span>
+                <h2 id="benignCount">0</h2>
+                <p>Benign Predictions</p>
+                <small>Model classified</small>
+            </div>
+
+            <div class="stat-card red">
+                <span class="stat-icon">⚠</span>
+                <h2 id="highRiskCount">0</h2>
+                <p>Flagged URLs</p>
+                <small>Preliminary risk alerts</small>
+            </div>
+
+            <div class="stat-card orange">
+                <span class="stat-icon">⬡</span>
+                <h2 id="defacementCount">0</h2>
+                <p>Defacement Predictions</p>
+                <small>Not verified incidents</small>
+            </div>
+
+        </section>
+
+        <section id="dashboardActions" class="panel quick-access-panel">
+<p class="eyebrow">COMMAND SHORTCUTS</p>
+<h2>Quick Access</h2>
+<p class="quick-description">Access your security operations workspace</p>
+<div class="quick-access-grid">
+
+   <a href="/monitoring"
+   class="access-card"
+   style="--card-color:#4ade80">
+
+    <span class="access-icon">◎</span>
+
+    <h3>Website Monitoring</h3>
+
+    <p>Monitor website integrity and detect changes</p>
+
+    <span class="access-link">
+        Open workspace →
+    </span>
+
+</a> 
+<a href="#scanner" class="access-card" style="--card-color:#22d3ee"><span class="access-icon" aria-hidden="true">◎</span><h3>Live Scanner</h3><p>Analyze website URLs</p><span class="access-link">Open workspace →</span></a>
+<a href="#analytics" class="access-card" style="--card-color:#a78bfa"><span class="access-icon" aria-hidden="true">▥</span><h3>Threat Analytics</h3><p>Explore classification statistics</p><span class="access-link">Open workspace →</span></a>
+<a href="#simulation" class="access-card" style="--card-color:#fbbf24"><span class="access-icon" aria-hidden="true">⚗</span><h3>Simulation Lab</h3><p>Compare webpage content</p><span class="access-link">Open workspace →</span></a>
+<a href="#history" class="access-card" style="--card-color:#4ade80"><span class="access-icon" aria-hidden="true">◷</span><h3>Scan History</h3><p>Explore previous scans</p><span class="access-link">Open workspace →</span></a>
+<a href="#results" class="access-card" style="--card-color:#fb7185"><span class="access-icon" aria-hidden="true">▤</span><h3>Security Reports</h3><p>View selected scan reports</p><span class="access-link">Open workspace →</span></a>
+<a href="#settings" class="access-card" style="--card-color:#60a5fa"><span class="access-icon" aria-hidden="true">⚙</span><h3>Settings</h3><p>Personalize your workspace</p><span class="access-link">Open workspace →</span></a>
+</div>
+</section>
+<div class="notice">
+            URL classifications are preliminary risk indicators.
+            They do not establish that a website is safe,
+            malicious or defaced.
+        </div>
+
+        <!-- Scanner and Analytics -->
+        <div class="dashboard-grid">
+
+            <section id="scanner" class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">SECURITY ENGINE</p>
+                        <h2>AI Website Scanner</h2>
+                    </div>
+
+                    <span class="tag">URLBERT</span>
+                </div>
+
+                <div class="radar" id="radar">
+
+                    <div class="radar-ring ring-one"></div>
+                    <div class="radar-ring ring-two"></div>
+                    <div class="radar-ring ring-three"></div>
+
+                    <div class="radar-horizontal"></div>
+                    <div class="radar-vertical"></div>
+
+                    <div class="radar-sweep"></div>
+
+                    <div class="radar-point point-one"></div>
+                    <div class="radar-point point-two"></div>
+                    <div class="radar-point point-three"></div>
+
+                    <div class="radar-center"></div>
+
+                </div>
+
+                <p id="scanStatus" class="scan-status"
+                   aria-live="polite">
+                    READY TO SCAN
+                </p>
+
+                <form id="scanForm">
+
+                    <label for="urlInput">
+                        Enter Target Website URL
+                    </label>
+
+                    <input type="text"
+                           id="urlInput"
+                           placeholder="https://example.com"
+                           maxlength="2048"
+                           autocomplete="off"
+                           required>
+
+                    <button type="submit"
+                            id="scanButton"
+                            class="primary-button">
+                        ◎ Initiate Security Scan
+                    </button>
+
+                </form>
+
+                <pre id="liveTerminal" class="terminal" aria-live="polite">Ready for scan.</pre><div class="scan-progress" id="scanProgress" hidden>
+                    <div class="progress-track">
+                        <div class="progress-animation"></div>
+                    </div>
+                    <p>Waiting for security analysis...</p>
+                </div>
+
+            </section>
+
+            <!-- Analytics -->
+            <section id="analytics" class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">INTELLIGENCE</p>
+                        <h2>Threat Distribution</h2>
+                    </div>
+                </div>
+
+                <div class="donut-chart" id="donutChart">
+                    <div class="donut-center">
+                        <h2 id="chartTotal">0</h2>
+                        <span>TOTAL SCANS</span>
+                    </div>
+                </div>
+
+                <div id="chartLegend"
+                     class="chart-legend">
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Scan Results -->
+        <section id="results" class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">ANALYSIS REPORT</p>
+                    <h2>Security Scan Results</h2>
+                </div>
+
+                <button id="downloadButton"
+                        class="secondary-button"
+                        disabled>
+                    ↓ Download Report
+                </button>
+            </div>
+
+            <button id="pdfButton" class="secondary-button" disabled>Download PDF</button><div id="emptyResult" class="empty-state">
+                <div class="empty-icon">⬡</div>
+                <h3>No scan selected</h3>
+                <p>
+                    Scan a website or select a previous report.
+                </p>
+            </div>
+
+            <div id="resultContent" hidden>
+
+                <div class="result-url" id="resultUrl"></div>
+
+                <div class="result-grid">
+
+                    <div class="result-item">
+                        <span>Prediction</span>
+                        <h3 id="resultPrediction">—</h3>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Model Score</span>
+                        <h3 id="resultConfidence">—</h3>
+                    </div>
+
+                    <div class="result-item">
+                        <span>URL Risk Level</span>
+                        <h3 id="resultRisk">—</h3>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Defacement Status</span>
+                        <h3 id="resultDefacement">—</h3>
+                    </div>
+
+                </div>
+
+                <h3 class="section-heading">
+                    Classification Scores
+                </h3>
+
+                <div id="probabilityBars"></div>
+
+                <h3 class="section-heading">
+                    Website Information
+                </h3>
+
+                <div class="website-details">
+
+                    <p>Title: <span id="websiteTitle">—</span></p>
+
+                    <p>Description:
+                        <span id="websiteDescription">—</span>
+                    </p>
+
+                    <p>Crawl Status:
+                        <span id="crawlStatus">—</span>
+                    </p>
+
+                    <p>Crawl Message:
+                        <span id="crawlMessage">—</span>
+                    </p>
+
+                    <p>Links:
+                        <span id="linksCount">—</span>
+                    </p>
+
+                    <p>Forms:
+                        <span id="formsCount">—</span>
+                    </p>
+
+                    <p>Scripts:
+                        <span id="scriptsCount">—</span>
+                    </p>
+
+                    <p>Scan Time:
+                        <span id="scanTime">—</span>
+                    </p>
+
+                </div>
+
+                <h3 class="section-heading">
+                    Extracted Webpage Content
+                </h3>
+
+                <pre id="extractedContent"
+                     class="extracted-content"></pre>
+
+            </div>
+
+        </section>
+
+        <!-- Scan History -->
+        <section id="history" class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">DATABASE RECORDS</p>
+                    <h2>Scan History</h2>
+                </div>
+
+                <button class="secondary-button"
+                        id="refreshButton">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="history-controls">
+
+                <input type="search"
+                       id="searchInput"
+                       placeholder="Search website URL...">
+
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Benign">Benign</option>
+                    <option value="Defacement">Defacement</option>
+                    <option value="Malware">Malware</option>
+                    <option value="Phishing">Phishing</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Website URL</th>
+                            <th>Prediction</th>
+                            <th>Score</th>
+                            <th>Risk</th>
+                            <th>Scan Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section id="simulation" class="panel" hidden>
+<p class="eyebrow">CONTROLLED TESTING</p><h2>Defacement Simulation Lab</h2>
+<select id="scenario"><option value="original">Unchanged page</option><option value="updated">Normal update</option><option value="defaced">Simulated defacement</option></select>
+<div class="comparison"><label>Trusted HTML<textarea id="originalHtml"></textarea></label><label>Current HTML<textarea id="currentHtml"></textarea></label></div>
+<button id="simulate" class="primary-button">Analyze content</button><pre id="simulationResult" class="terminal" aria-live="polite"></pre>
+</section>
+<section id="settings" class="panel" hidden><p class="eyebrow">PERSONALIZATION</p><h2>Workspace themes</h2><p class="quick-description">Choose a theme. Your preference is saved in this browser.</p><div id="themeChoices"></div></section>
+<!-- About -->
+        <section id="about" class="panel">
+
+            <p class="eyebrow">SYSTEM INFORMATION</p>
+            <h2>About WEB GUARD AI</h2>
+
+            <p class="about-description">
+                WEB GUARD AI is an automated website security
+                analysis system that uses a pretrained URLBERT
+                model to classify website URLs into benign,
+                defacement, malware and phishing categories.
+                It integrates web crawling, text preprocessing,
+                Flask and SQLite.
+            </p>
+
+            <div class="tech-stack">
+                <span>Python</span>
+                <span>URLBERT</span>
+                <span>PyTorch</span>
+                <span>Transformers</span>
+                <span>Flask</span>
+                <span>SQLite</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+
+            <p class="muted">
+                Current limitation: webpage defacement verification
+                requires additional content or baseline analysis.
+            </p>
+
+        </section>
+
+        <footer>
+            WEB GUARD AI — Website Security Analysis System
+        </footer>
+
+    </main>
+
+    <div id="toast" class="toast"
+         role="status" hidden></div>
+
+</body>
+</html>
